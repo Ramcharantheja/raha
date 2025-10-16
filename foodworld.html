@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food World</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fff8f0;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      text-align: center;
+      background-color: #e67e22;
+      color: white;
+      padding: 20px;
+    }
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 20px;
+    }
+    .dish {
+      text-align: center;
+      cursor: pointer;
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+    .dish img {
+      width: 250px;
+      height: 180px;
+      border-radius: 10px 10px 0 0;
+    }
+    .dish:hover {
+      transform: scale(1.05);
+    }
+    .dish h3 {
+      margin: 10px 0;
+      padding-bottom: 10px;
+      color: #333;
+    }
+
+    /* Modal Styles */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.7);
+      justify-content: center;
+      align-items: center;
+      z-index: 10;
+    }
+    .modal-content {
+      background: white;
+      padding: 20px;
+      width: 85%;
+      max-width: 650px;
+      border-radius: 10px;
+      text-align: left;
+      max-height: 80%;
+      overflow-y: auto;
+    }
+    .close {
+      float: right;
+      font-size: 20px;
+      cursor: pointer;
+      color: red;
+    }
+    h2 {
+      color: #d35400;
+    }
+    ul, ol {
+      margin-left: 20px;
+    }
+    footer {
+      text-align: center;
+      background-color: #e67e22;
+      color: white;
+      padding: 10px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🍽️ Food World</h1>
+    <p>Click on a dish to view the step-by-step recipe</p>
+  </header>
+
+  <section class="gallery">
+    <div class="dish" onclick="openRecipe('spaghetti')">
+      <img src="https://th.bing.com/th/id/OIP.Sgcgm9RNo_Nw4OI6gtChygHaFj?w=245&h=184&c=7&r=0&o=7&cb=12&dpr=2&pid=1.7&rm=3" alt="Spaghetti">
+      <h3>Spaghetti Bolognese</h3>
+    </div>
+    <div class="dish" onclick="openRecipe('pancakes')">
+      <img src="https://i.pinimg.com/originals/98/ed/25/98ed2555ad13106540a1a7c8c47abd58.jpg" alt="Pancakes">
+      <h3>Fluffy Pancakes</h3>
+    </div>
+    <div class="dish" onclick="openRecipe('paneer')">
+      <img src="https://myfoodstory.com/wp-content/uploads/2021/10/Paneer-Butter-Masala-1-2.jpg" alt="Paneer">
+      <h3>Paneer Butter Masala</h3>
+    </div>
+    <div class="dish" onclick="openRecipe('burger')">
+      <img src="https://wallpaperaccess.com/full/2004521.jpg" alt="Burger">
+      <h3>Cheese Burger</h3>
+    </div>
+    <div class="dish" onclick="openRecipe('pizza')">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/d/d3/Supreme_pizza.jpg" alt="Pizza">
+      <h3>Supreme Pizza</h3>
+    </div>
+    <div class="dish" onclick="openRecipe('biryani')">
+      <img src="https://chipcooks.com/wp-content/uploads/2025/05/3-2048x2048.jpg" alt="Biryani">
+      <h3>Chicken Biryani</h3>
+    </div>
+    <div class="dish" onclick="openRecipe('salad')">
+      <img src="https://www.thehungrybites.com/wp-content/uploads/2017/07/Authentic-Greek-salad-horiatiki-featured.jpg" alt="Salad">
+      <h3>Greek Salad</h3>
+    </div>
+    <div class="dish" onclick="openRecipe('noodles')">
+      <img src="https://th.bing.com/th/id/R.167821068abc326277543dd4dfd4c7f1?rik=GG8zPIbxu%2bQ0MA&riu=http%3a%2f%2fvegecravings.com%2fwp-content%2fuploads%2f2017%2f03%2fveg-hakka-noodles-recipe-with-step-by-step-instructions.jpg&ehk=jiyrPsxn4I%2bMhIoeGk88whtUF3wJa3Pk05cTnkCgi58%3d&risl=&pid=ImgRaw&r=0" alt="Noodles">
+      <h3>Veg Hakka Noodles</h3>
+    </div>
+    <div class="dish" onclick="openRecipe('sandwich')">
+      <img src="https://media.istockphoto.com/photos/club-sandwich-picture-id163698663?k=6&m=163698663&s=612x612&w=0&h=yDHRaLo-IH52TC3R62XPe9AQIAV8TnMPoHD77lWQrwA=" alt="Sandwich">
+      <h3>Club Sandwich</h3>
+    </div>
+    <div class="dish" onclick="openRecipe('icecream')">
+      <img src="https://veenaazmanov.com/wp-content/uploads/2017/07/Homemade-Chocolate-Ice-Cream-4-900x900.jpg" alt="Ice Cream">
+      <h3>Chocolate Ice Cream</h3>
+    </div>
+  </section>
+
+  <!-- Modal for recipes -->
+  <div id="recipeModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <div id="recipeDetails"></div>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 Food World | All Rights Reserved
+  </footer>
+
+  <script>
+    // Recipes data
+    const recipes = {
+      spaghetti: {
+        title: "🍝 Spaghetti Bolognese",
+        ingredients: [
+          "300g Spaghetti", "400g minced beef", "1 onion, chopped", 
+          "2 garlic cloves, minced", "400g canned tomatoes", "Salt, pepper, oregano"
+        ],
+        steps: [
+          "Boil spaghetti in salted water until soft.",
+          "In a pan, fry onion and garlic until golden.",
+          "Add minced beef and cook until brown.",
+          "Mix in tomatoes and spices, simmer for 20 minutes.",
+          "Serve hot with spaghetti and grated cheese."
+        ]
+      },
+      pancakes: {
+        title: "🥞 Fluffy Pancakes",
+        ingredients: [
+          "1 cup flour", "1 cup milk", "2 tbsp sugar", "1 egg", 
+          "1 tbsp baking powder", "Butter for frying"
+        ],
+        steps: [
+          "Whisk all ingredients together into a smooth batter.",
+          "Heat a pan and melt butter.",
+          "Pour a ladle of batter and cook till bubbles form.",
+          "Flip and cook until golden brown.",
+          "Serve warm with honey or syrup."
+        ]
+      },
+      paneer: {
+        title: "🍛 Paneer Butter Masala",
+        ingredients: [
+          "250g Paneer cubes", "2 onions", "2 tomatoes (pureed)", 
+          "2 tbsp butter", "1 tsp ginger-garlic paste", "Garam masala and cream"
+        ],
+        steps: [
+          "Fry onions in butter until golden.",
+          "Add tomato puree, ginger-garlic paste, and spices.",
+          "Cook until thick gravy forms.",
+          "Add paneer and cream, simmer 5 minutes.",
+          "Serve hot with naan or roti."
+        ]
+      },
+      burger: {
+        title: "🍔 Cheese Burger",
+        ingredients: [
+          "1 burger bun", "1 beef/chicken patty", "1 cheese slice", 
+          "Lettuce, tomato, onion", "Sauce and mayo"
+        ],
+        steps: [
+          "Grill the patty till fully cooked.",
+          "Toast the bun lightly.",
+          "Assemble the burger with veggies, patty, and cheese.",
+          "Add sauces and serve immediately."
+        ]
+      },
+      pizza: {
+        title: "🍕 Supreme Pizza",
+        ingredients: [
+          "Pizza base", "Tomato sauce", "Cheese", 
+          "Bell peppers, olives, mushrooms", "Oregano, chili flakes"
+        ],
+        steps: [
+          "Spread tomato sauce on the pizza base.",
+          "Add toppings and sprinkle cheese.",
+          "Bake at 200°C for 15 minutes.",
+          "Slice and serve hot."
+        ]
+      },
+      biryani: {
+        title: "🍗 Chicken Biryani",
+        ingredients: [
+          "500g chicken", "2 cups basmati rice", "2 onions, sliced", 
+          "1 cup curd", "Biryani masala, mint, coriander"
+        ],
+        steps: [
+          "Marinate chicken with curd and spices for 30 mins.",
+          "Fry onions until golden brown.",
+          "Layer rice and chicken in pot.",
+          "Cook on low flame for 25 minutes.",
+          "Garnish and serve with raita."
+        ]
+      },
+      salad: {
+        title: "🥗 Greek Salad",
+        ingredients: [
+          "Tomatoes, cucumber, olives, onion", "Feta cheese", "Olive oil, vinegar, salt"
+        ],
+        steps: [
+          "Chop vegetables and mix in a bowl.",
+          "Add feta cheese and olives.",
+          "Drizzle with olive oil and vinegar.",
+          "Toss gently and serve fresh."
+        ]
+      },
+      noodles: {
+        title: "🍜 Veg Hakka Noodles",
+        ingredients: [
+          "200g noodles", "1 cup mixed veggies", "2 tbsp soy sauce", 
+          "1 tbsp chili sauce", "1 tsp vinegar"
+        ],
+        steps: [
+          "Boil noodles, rinse, and toss with oil.",
+          "Stir-fry vegetables on high flame.",
+          "Add sauces and mix noodles well.",
+          "Cook for 2 minutes and serve hot."
+        ]
+      },
+      sandwich: {
+        title: "🥪 Club Sandwich",
+        ingredients: [
+          "3 bread slices", "Lettuce, tomato, cucumber", 
+          "Cheese, mayo", "Butter for toasting"
+        ],
+        steps: [
+          "Toast bread slices.",
+          "Spread mayo on one, place veggies and cheese.",
+          "Layer the slices and cut diagonally.",
+          "Serve with fries or ketchup."
+        ]
+      },
+      icecream: {
+        title: "🍫 Chocolate Ice Cream",
+        ingredients: [
+          "1 cup cream", "½ cup milk", "2 tbsp cocoa powder", "½ cup sugar"
+        ],
+        steps: [
+          "Whip cream until thick.",
+          "Mix milk, cocoa, and sugar till smooth.",
+          "Combine all and freeze for 5 hours.",
+          "Scoop and serve chilled."
+        ]
+      }
+    };
+
+    function openRecipe(dish) {
+      const recipe = recipes[dish];
+      const recipeDiv = document.getElementById("recipeDetails");
+      recipeDiv.innerHTML = `
+        <h2>${recipe.title}</h2>
+        <h3>🧂 Ingredients:</h3>
+        <ul>${recipe.ingredients.map(i => `<li>${i}</li>`).join('')}</ul>
+        <h3>👨‍🍳 Step-by-Step Process:</h3>
+        <ol>${recipe.steps.map(s => `<li>${s}</li>`).join('')}</ol>
+      `;
+      document.getElementById("recipeModal").style.display = "flex";
+    }
+
+    function closeModal() {
+      document.getElementById("recipeModal").style.display = "none";
+    }
+  </script>
+
+</body>
+</html>
+
